@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="274.787" height="178.587" viewBox="0 0 274.787 178.587" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="paper-airplane">
+<path id="far-wing" d="M0.493351 59.6934L274.293 0.493356L80.0433 100.393L0.493351 59.6934Z" fill="#F8FAFB"/>
+<path id="spine-fold" d="M80.0434 100.393L274.293 0.493356L86.8267 157.127L80.0434 100.393Z" fill="#E1E1E1"/>
+<path id="return-fold" d="M86.8267 157.127L274.293 0.493356L117.66 129.993L86.8267 157.127Z" fill="#C9D5DE"/>
+<path id="main-wing" d="M98.5434 112.11L274.293 0.493356L159.593 178.093L98.5434 112.11Z" fill="white"/>
+<path id="fold-lines" d="M80.0434 100.393L274.293 0.493356L98.5434 112.11L117.66 129.993" stroke-width="0.709167" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path id="outer-edge" d="M0.493351 59.6934L274.293 0.493356L159.593 178.093L117.66 129.993L86.8267 157.127L80.0433 100.393L0.493351 59.6934Z" stroke-width="0.986667" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+</svg>

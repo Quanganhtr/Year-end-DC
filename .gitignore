@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Private member PINs, assignments and letters
+/data/members.json
+/data/letters.json

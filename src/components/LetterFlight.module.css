@@ -1,0 +1,44 @@
+.sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  animation: flight 3s linear both;
+}
+
+.lead { --start: -.1s; --time: 1.6s; --size: .62; }
+.main { --start: .45s; --time: 2.1s; --size: 1; }
+.trail { --start: 1.5s; --time: 1.5s; --size: .76; }
+
+.plane {
+  position: absolute;
+  translate: -50% -50%;
+  animation: fly var(--time) cubic-bezier(.3,.34,.7,.66) var(--start) both;
+}
+
+/* Keep the middle beat aligned with the artwork, with a wider spread at the edges. */
+.plane:nth-child(3n + 1) { --lift: 9dvh; }
+.plane:nth-child(3n + 2) { --lift: -6dvh; }
+
+@keyframes fly {
+  from { transform: translate(-78vw, calc(78dvh + var(--lift, 0px))) rotate(-5deg); }
+  50% { transform: translate(0, 0) rotate(0deg); }
+  to { transform: translate(78vw, calc(-78dvh + var(--lift, 0px))) rotate(4deg); }
+}
+
+@keyframes flight {
+  0%, 100% { opacity: 0; }
+  5%, 92% { opacity: 1; }
+}
+
+@media (orientation: portrait) {
+  .plane img {
+    scale: 1.55;
+    rotate: -24deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky { animation-duration: 1ms; }
+  .plane { display: none; }
+}

@@ -1,24 +1,21 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Year-End Letters
 
-## Getting Started
+Each member writes a letter to themselves and one to an assigned teammate. The admin dashboard at `/admin` shows submissions and opens the slideshow.
 
-First, run the development server:
+## Getting started
+
+Run these setup commands only on a fresh clone.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+cp data/members.example.json data/members.json
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Replace the example names and PINs with your own. Each `writesTo` value must match another member’s `id`. Keep PINs as strings so leading zeroes are preserved.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Create `.env.local` with a private `ADMIN_PIN` and a long random `SESSION_SECRET`. Run `npm run dev` and open [localhost](http://localhost:3000).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Member assignments, credentials and saved letters stay out of Git. The current storage writes to `data/letters.json` on the server and requires a writable, persistent filesystem.
 
 ## Learn More
 

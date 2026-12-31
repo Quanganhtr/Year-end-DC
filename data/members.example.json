@@ -1,0 +1,4 @@
+[
+  { "id": "member-a", "name": "Member A", "pin": "replace-with-first-pin", "writesTo": "member-b" },
+  { "id": "member-b", "name": "Member B", "pin": "replace-with-second-pin", "writesTo": "member-a" }
+]

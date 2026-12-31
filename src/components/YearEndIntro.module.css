@@ -1,0 +1,202 @@
+.intro, .intro + div {
+  --duration: 5s;
+  /* The opening already holds for the first 10% of the timeline. */
+  --delay: calc(2.5s - var(--duration) * .1);
+  --outro: calc(var(--delay) + var(--duration));
+  --fade-start: calc(var(--outro) + 1.25s);
+  --login-start: calc(var(--fade-start) + .45s);
+  --login-duration: .5s;
+}
+
+.intro {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: pointer;
+  color: white;
+  animation: finish calc(var(--login-start) + var(--login-duration)) both;
+}
+
+.intro + div {
+  animation: signIn var(--login-duration) ease-in-out var(--login-start) both;
+}
+
+.intro img {
+  object-fit: cover;
+}
+
+.intro * {
+  animation-duration: var(--duration);
+  animation-delay: var(--delay);
+  animation-fill-mode: both;
+}
+
+.film, .opening, .titles {
+  position: absolute;
+  inset: 0;
+}
+
+.opening {
+  background: #ff6b1f url(/year-end/login.svg) center / min(68vw, 312px) auto no-repeat;
+  animation-name: open;
+}
+
+.film {
+  isolation: isolate;
+  animation-name: cuts;
+  animation-timing-function: step-end;
+}
+
+.sun { animation-name: sun; animation-timing-function: step-end; }
+/* Orbit, arc, then orbit again until the login layer covers the intro. */
+.film .orbit {
+  animation: orbit var(--duration) step-end var(--delay) both,
+    finalCuts .75s step-end var(--outro) forwards;
+}
+
+.film .arc {
+  animation: arc var(--duration) step-end var(--delay) both,
+    showArc 0s var(--outro) forwards;
+}
+
+/* Keep the three captions on the same baseline as the center rule. */
+.titles {
+  background-image: url(/year-end/line.svg), url(/year-end/line.svg), url(/year-end/line.svg);
+  background-position: top, center, bottom;
+  background-size: 99.95% 1px;
+  background-repeat: no-repeat;
+  font-size: min(10vw, 11.48vh);
+  line-height: 1.258;
+  white-space: nowrap;
+  animation-name: rules;
+}
+
+.titles span {
+  position: absolute;
+  bottom: 50%;
+  animation: reveal calc(var(--duration) * .16) ease-in-out both;
+}
+
+.titles span:first-child {
+  left: 4.167%;
+  animation-delay: calc(var(--delay) + var(--duration) * .12);
+}
+
+.titles span:nth-child(2) {
+  left: 50%;
+  translate: -50%;
+  animation-delay: calc(var(--delay) + var(--duration) * .27);
+}
+
+.titles span:last-child {
+  right: 4.167%;
+  animation-delay: calc(var(--delay) + var(--duration) * .42);
+}
+
+.logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: min(30vw, 28.89vh);
+  display: flex;
+  flex-direction: column;
+  gap: min(1.538vw, 1.481vh);
+  animation: lockup var(--duration) ease var(--delay) both,
+    fadeLogo .45s ease-in-out var(--fade-start) forwards;
+}
+
+.logo span { background-size: contain; background-repeat: no-repeat; }
+.mark { aspect-ratio: 312 / 175.13; background-image: url(/year-end/mark.svg); }
+.divider { aspect-ratio: 312 / 6; background: white; }
+.yearEnd { aspect-ratio: 312 / 43.788; background-image: url(/year-end/year-end.svg); }
+.year {
+  aspect-ratio: 312 / 101.892;
+  background-image: url(/year-end/2026.svg);
+}
+
+/* Preserve the opening and title transitions before the cut sequence. */
+@keyframes open {
+  0%, 10% { transform: translateY(0); }
+  15%, 100% { transform: translateY(-100%); }
+}
+@keyframes rules {
+  0%, 11%, 58%, 100% { opacity: 0; }
+  15%, 55% { opacity: 1; }
+}
+@keyframes reveal {
+  0% {
+    opacity: 0;
+    transform: translateX(-1.25em);
+    clip-path: inset(0 100% 0 0);
+  }
+  45%, 78% {
+    opacity: 1;
+    transform: translateX(0);
+    clip-path: inset(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(.55em);
+    clip-path: inset(0 0 0 100%);
+  }
+}
+/* 1% = 50ms. Alternate close crops on the fastest beats, then hold
+   each cut longer and save the stronger color changes for the slow beats. */
+@keyframes cuts {
+  0%, 61%, 65.67%, 71%, 78.33%, 85.67%, 90.67% { transform: none; }
+  60%, 64.33%, 75.67% { transform: scale(1.22) translate(-6%, 4%); }
+  62%, 67.33%, 73% { transform: scale(1.36) translate(8%, -5%); }
+  63%, 69%, 81.67% { transform: scale(1.15) translateX(5%); }
+}
+@keyframes arc {
+  0%, 26%, 44% { opacity: 0; animation-timing-function: ease; }
+  29%, 41% { opacity: 1; animation-timing-function: ease; }
+  59%, 61%, 63%, 65.67%, 69%, 73%, 78.33%, 90.67% {
+    opacity: 0;
+    mix-blend-mode: normal;
+  }
+  60%, 62%, 64.33%, 67.33%, 71%, 85.67% {
+    opacity: 1;
+    mix-blend-mode: normal;
+  }
+  75.67% { opacity: 1; mix-blend-mode: difference; }
+}
+@keyframes orbit {
+  0%, 41% { opacity: 0; animation-timing-function: ease; }
+  44%, 56% { opacity: 1; animation-timing-function: ease; }
+  59%, 64.33%, 67.33%, 71%, 81.67% { opacity: 0; }
+  63%, 65.67%, 69%, 78.33% { opacity: 1; }
+}
+@keyframes sun {
+  0%, 85.67% { filter: none; }
+  81.67% { filter: grayscale(1); }
+}
+@keyframes finalCuts {
+  0%, 100% { opacity: 1; }
+  46.667% { opacity: 0; } /* 350ms */
+}
+@keyframes showArc {
+  to { opacity: 1; }
+}
+@keyframes lockup {
+  0%, 56% { opacity: 0; transform: scale(.87); }
+  61%, 100% { opacity: 1; transform: none; }
+}
+@keyframes fadeLogo {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes finish {
+  from { visibility: visible; }
+  to { visibility: hidden; }
+}
+@keyframes signIn {
+  from { opacity: 0; visibility: hidden; }
+  to { opacity: 1; visibility: visible; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none; }
+  .intro + div { animation: none; }
+}
